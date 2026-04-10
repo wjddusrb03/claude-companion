@@ -1,0 +1,26 @@
+node_modules/
+dist/
+*.log
+
+# Sensitive files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.yaml
+secrets.json
+*.sqlite
+*.db
+
+# Test files
+test-all.js
+test-live.js
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temp
+*.tmp

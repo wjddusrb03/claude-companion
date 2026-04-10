@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claude Companion</title>
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+  <div class="widget theme-warm" id="widget">
+    <!-- Header -->
+    <div class="header">
+      <div class="mascot-area">
+        <canvas id="mascot-canvas" width="56" height="64"></canvas>
+      </div>
+      <div class="header-info">
+        <div class="header-top-row">
+          <span class="header-date" id="headerDate">Today</span>
+          <span class="header-streak" id="headerStreak"></span>
+        </div>
+      </div>
+      <div class="header-buttons">
+        <button class="btn-icon" id="btnCopy" title="Copy stats">&#128203;</button>
+        <button class="btn-icon" id="btnSettings" title="Settings">&#9881;</button>
+        <button class="btn-icon" id="btnTheme" title="Toggle theme">&#9681;</button>
+        <button class="btn-icon" id="btnCollapse" title="Collapse">&#9650;</button>
+        <button class="btn-icon" id="btnClose" title="Hide">&times;</button>
+      </div>
+    </div>
+
+    <!-- Stats Body -->
+    <div class="stats-body" id="statsBody">
+      <div class="divider"></div>
+
+      <!-- Quick Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statResponses">0</div>
+          <div class="stat-label">Responses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTools">0</div>
+          <div class="stat-label">Tool Uses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statEdits">0</div>
+          <div class="stat-label">Code Edits</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTime">0m</div>
+          <div class="stat-label">Active Time</div>
+        </div>
+      </div>
+
+      <!-- Token Usage -->
+      <div class="section-title">Token Usage</div>
+      <div class="usage-section">
+        <div class="usage-row">
+          <div class="usage-bar-container">
+            <div class="usage-bar-track">
+              <div class="usage-bar-input" id="barInput"></div>
+              <div class="usage-bar-output" id="barOutput"></div>
+              <div class="usage-bar-cache" id="barCache"></div>
+            </div>
+          </div>
+          <div class="usage-total" id="usageTotal">0</div>
+        </div>
+        <div class="usage-legend">
+          <span class="legend-item"><span class="legend-dot dot-input"></span>Input</span>
+          <span class="legend-item"><span class="legend-dot dot-output"></span>Output</span>
+          <span class="legend-item"><span class="legend-dot dot-cache"></span>Cache</span>
+        </div>
+        <div class="cost-row">
+          <span class="cost-label">Est. Cost</span>
+          <span class="cost-value-wrap">
+            <span class="cost-value" id="costValue">$0.00</span>
+            <span class="cost-trend" id="costTrend"></span>
+          </span>
+        </div>
+        <div class="budget-section" id="budgetSection" style="display: none;">
+          <div class="budget-info">
+            <span class="budget-label" id="budgetLabel">$0 / $0</span>
+          </div>
+          <div class="budget-bar-track">
+            <div class="budget-bar-fill" id="budgetFill"></div>
+          </div>
+        </div>
+        <div class="model-row" id="modelRow"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Tool Breakdown -->
+      <div class="section-title">Tool Breakdown</div>
+      <div id="toolBars"></div>
+
+      <div class="divider"></div>
+
+      <!-- Weekly Chart -->
+      <div class="section-title">This Week <span class="hint-click">(click a day)</span></div>
+      <div class="weekly-summary" id="weeklySummary"></div>
+      <div class="weekly-chart" id="weeklyChart"></div>
+    </div>
+
+    <!-- Settings Panel (hidden by default) -->
+    <div class="settings-panel" id="settingsPanel" style="display: none;">
+      <div class="detail-header">
+        <button class="btn-back" id="btnSettingsBack" title="Back">&larr;</button>
+        <div class="detail-date">Settings</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="settings-row">
+        <span class="settings-label">Opacity</span>
+        <input type="range" id="settingOpacity" min="30" max="100" step="5" class="settings-range">
+        <span class="settings-val" id="settingOpacityVal">92%</span>
+      </div>
+
+      <div class="settings-row">
+        <span class="settings-label">Always on Top</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="settingOnTop">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="settings-row">
+        <span class="settings-label">Daily Budget ($)</span>
+        <input type="number" id="settingBudget" min="0" max="999" step="0.5" placeholder="Off" class="settings-number">
+      </div>
+      <div class="settings-hint">Set to 0 to disable budget tracking</div>
+
+      <div class="divider"></div>
+
+      <div class="settings-row">
+        <span class="settings-label">Theme</span>
+        <div class="theme-selector">
+          <button class="theme-btn" id="themeWarm" data-theme="warm">Warm</button>
+          <button class="theme-btn" id="themeDark" data-theme="dark">Dark</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="settings-row">
+        <span class="settings-label">Widget Size</span>
+        <div class="theme-selector">
+          <button class="theme-btn scale-btn" id="scaleSmall" data-scale="small">S</button>
+          <button class="theme-btn scale-btn" id="scaleMedium" data-scale="medium">M</button>
+          <button class="theme-btn scale-btn" id="scaleLarge" data-scale="large">L</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day Detail Panel (hidden by default) -->
+    <div class="day-detail-panel" id="dayDetailPanel" style="display: none;">
+      <div class="detail-header">
+        <button class="btn-back" id="btnBack" title="Back">&larr;</button>
+        <div class="detail-date" id="detailDate">Apr 10</div>
+        <div class="detail-day" id="detailDay">Thu</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Day Stats -->
+      <div class="detail-stat-row">
+        <div class="detail-stat"><span class="detail-stat-val" id="detailResponses">0</span><span class="detail-stat-lbl">Responses</span></div>
+        <div class="detail-stat"><span class="detail-stat-val" id="detailTools">0</span><span class="detail-stat-lbl">Tools</span></div>
+        <div class="detail-stat"><span class="detail-stat-val" id="detailTime">0m</span><span class="detail-stat-lbl">Active</span></div>
+        <div class="detail-stat"><span class="detail-stat-val" id="detailCost">$0</span><span class="detail-stat-lbl">Cost</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Hourly Activity -->
+      <div class="section-title">Hourly Activity</div>
+      <div class="hourly-chart" id="hourlyChart"></div>
+      <div class="peak-info" id="peakInfo"></div>
+
+      <div class="divider"></div>
+
+      <!-- Tool Breakdown -->
+      <div class="section-title">Tool Breakdown</div>
+      <div id="detailToolBars"></div>
+
+      <div class="divider"></div>
+
+      <!-- Token Detail -->
+      <div class="section-title">Token Details</div>
+      <div class="token-detail-grid" id="tokenDetailGrid"></div>
+    </div>
+  </div>
+
+  <script src="claude-pixel.js"></script>
+  <script src="widget.js"></script>
+</body>
+</html>
