@@ -27,9 +27,7 @@
 ---
 
 <p align="center">
-  <img src="screenshots/screenshot-warm.png" alt="Claude Companion Widget - Warm Theme" width="300">
-  &nbsp;&nbsp;&nbsp;
-  <img src="screenshots/screenshot-dark.png" alt="Claude Companion Widget - Dark Theme" width="300">
+  <img src="screenshots/screenshot-warm.png" alt="Claude Companion Widget" width="320">
 </p>
 
 ## Why?
@@ -47,10 +45,6 @@ If you use Claude Code daily, you've probably wondered:
 ### Real-Time Dashboard
 Live stats that update with every Claude Code interaction — responses, tool uses, code edits, and active time.
 
-<p align="center">
-  <img src="screenshots/screenshot-stats.png" alt="Stats Overview" width="300">
-</p>
-
 ### Token & Cost Tracking
 See exactly how many tokens you're using (input, output, cache) and the estimated cost. Supports all Claude models with accurate per-model pricing.
 
@@ -59,10 +53,6 @@ Visual bar chart showing which tools Claude uses most — Edit, Bash, Read, Writ
 
 ### Daily & Weekly Analytics
 Click any day in the weekly chart to see detailed stats: hourly activity heatmap, peak usage time, per-day tool breakdown, and token details.
-
-<p align="center">
-  <img src="screenshots/screenshot-detail.png" alt="Day Detail View" width="300">
-</p>
 
 ### Settings & Customization
 - **3 Size Presets** — Small, Medium, Large
